@@ -7,6 +7,7 @@ import com.example.ClosedСlub.entity.User;
 import com.example.ClosedСlub.exception.UserNotFoundException;
 import com.example.ClosedСlub.repository.UserRepository;
 import org.springframework.stereotype.Service;
+
 import java.util.List;
 
 
@@ -25,7 +26,7 @@ public class UserService {
                 .toList();
     }
 
-    public UserResponse getById (Long id) {
+    public UserResponse getById(Long id) {
         return userRepository.findById(id)
                 .map(user -> new UserResponse(user.getId(), user.getName()))
                 .orElseThrow(() -> new UserNotFoundException("Участник с id " + id + " не найден"));
@@ -35,18 +36,18 @@ public class UserService {
         User user = new User();
         user.setName(request.getName());
 
-        User savedUser =userRepository.save(user);
+        User savedUser = userRepository.save(user);
         return new UserResponse(savedUser.getId(), savedUser.getName());
     }
 
     public UserResponse update(Long id, UserUpdateRequest request) {
-      User user = userRepository.findById(id)
-              .orElseThrow(() ->new UserNotFoundException("Участник с id " + id + " не найден"));
+        User user = userRepository.findById(id)
+                .orElseThrow(() -> new UserNotFoundException("Участник с id " + id + " не найден"));
 
-      user.setName(request.getName());
-      User updateUser = userRepository.save(user);
+        user.setName(request.getName());
+        User updateUser = userRepository.save(user);
 
-      return new UserResponse(updateUser.getId(), updateUser.getName());
+        return new UserResponse(updateUser.getId(), updateUser.getName());
 
     }
 

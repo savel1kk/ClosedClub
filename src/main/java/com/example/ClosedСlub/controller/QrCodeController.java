@@ -3,7 +3,6 @@ package com.example.ClosedСlub.controller;
 import com.example.ClosedСlub.dto.AccessByUUIDResponse;
 import com.example.ClosedСlub.dto.QrCodeRequest;
 import com.example.ClosedСlub.dto.QrCodeResponse;
-import com.example.ClosedСlub.entity.QrCode;
 import com.example.ClosedСlub.service.QrCodeService;
 import jakarta.validation.Valid;
 import org.springframework.web.bind.annotation.*;
@@ -22,13 +21,13 @@ public class QrCodeController {
     }
 
     @PostMapping
-    public QrCodeResponse create (@Valid @RequestBody QrCodeRequest request) {
+    public QrCodeResponse create(@Valid @RequestBody QrCodeRequest request) {
         return qrCodeService.createQrCode(request);
     }
 
     @PostMapping("/access/{uuid}")
-    public AccessByUUIDResponse accessByUUID (@PathVariable UUID uuid) {
-        return qrCodeService.accessByUUID(uuid);
+    public AccessByUUIDResponse accessByUUID(@PathVariable UUID qrCode) {
+        return qrCodeService.accessByQrCode(qrCode);
     }
 
     @GetMapping

@@ -5,17 +5,17 @@ import java.util.UUID;
 public class QrCodeResponse {
 
     private Long id;
-    private UUID uuid;
+    private UUID qrCode;
     private Long userId;
     private boolean active;
 
 
+    public QrCodeResponse() {
+    }
 
-    public QrCodeResponse() {}
-
-    public QrCodeResponse(Long id, UUID uuid, Long userId, boolean active) {
+    public QrCodeResponse(Long id, UUID qrCode, Long userId, boolean active) {
         this.id = id;
-        this.uuid = uuid;
+        this.qrCode = qrCode;
         this.userId = userId;
         this.active = active;
     }
@@ -28,12 +28,12 @@ public class QrCodeResponse {
         this.id = id;
     }
 
-    public UUID getUuid() {
-        return uuid;
+    public UUID getQrCode() {
+        return qrCode;
     }
 
-    public void setUuid(UUID uuid) {
-        this.uuid = uuid;
+    public void setQrCode(UUID qrCode) {
+        this.qrCode = qrCode;
     }
 
     public Long getUserId() {

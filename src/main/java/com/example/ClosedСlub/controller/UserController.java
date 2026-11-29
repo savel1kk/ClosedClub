@@ -30,7 +30,6 @@ public class UserController {
     }
 
 
-
     @PostMapping
     public UserResponse create(@RequestBody @Valid UserCreateRequest request) {
         return userService.create(request);

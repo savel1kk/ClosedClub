@@ -9,7 +9,6 @@ import com.example.ClosedСlub.exception.QrCodeNotFoundException;
 import com.example.ClosedСlub.exception.UserNotFoundException;
 import com.example.ClosedСlub.repository.QrCodeRepository;
 import com.example.ClosedСlub.repository.UserRepository;
-
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -30,39 +29,39 @@ public class QrCodeService {
 
     @Transactional
     public QrCodeResponse createQrCode(QrCodeRequest request) {
-       User user = userRepository.findById(request.getUserId())
-               .orElseThrow(() -> new UserNotFoundException("Пользователь не найден"));
+        User user = userRepository.findById(request.getUserId())
+                .orElseThrow(() -> new UserNotFoundException("Пользователь не найден"));
 
-       Optional<QrCode> activeQrCode = qrCodeRepository.findByUserIdAndActiveTrue(user.getId());
+        Optional<QrCode> activeQrCode = qrCodeRepository.findByUserIdAndActiveTrue(user.getId());
 
-       if (activeQrCode.isPresent()) {
-           QrCode oldCode = activeQrCode.get();
-           oldCode.setActive(false);
-           qrCodeRepository.save(oldCode);
-       }
+        if (activeQrCode.isPresent()) {
+            QrCode oldCode = activeQrCode.get();
+            oldCode.setActive(false);
+            qrCodeRepository.save(oldCode);
+        }
 
-       QrCode newQrCode = new QrCode();
-       newQrCode.setUser(user);
-       newQrCode.setUuid(UUID.randomUUID());
-       newQrCode.setActive(true);
+        QrCode newQrCode = new QrCode();
+        newQrCode.setUser(user);
+        newQrCode.setUuid(UUID.randomUUID());
+        newQrCode.setActive(true);
 
-       QrCode savedQrCode = qrCodeRepository.save(newQrCode);
+        QrCode savedQrCode = qrCodeRepository.save(newQrCode);
 
-       return new QrCodeResponse(savedQrCode.getId(), savedQrCode.getUuid(), user.getId(), savedQrCode.isActive());
+        return new QrCodeResponse(savedQrCode.getId(), savedQrCode.getUuid(), user.getId(), savedQrCode.isActive());
     }
 
     @Transactional
-    public AccessByUUIDResponse accessByUUID(UUID uuid) {
-       QrCode qrCode = qrCodeRepository.findByUuid(uuid)
-               .orElseThrow(() -> new QrCodeNotFoundException("Неверный или устаревший QR-код"));
+    public AccessByUUIDResponse accessByQrCode(UUID qrCode) {
+        QrCode qrCode1 = qrCodeRepository.findByUuid(qrCode)
+                .orElseThrow(() -> new QrCodeNotFoundException("Неверный или устаревший QR-код"));
 
-       User user = qrCode.getUser();
+        User user = qrCode1.getUser();
 
-       qrCode.setUuid(UUID.randomUUID());
+        qrCode1.setUuid(UUID.randomUUID());
 
-       qrCodeRepository.save(qrCode);
+        qrCodeRepository.save(qrCode1);
 
-       return new AccessByUUIDResponse(user.getName(), "Доступ разрешен!");
+        return new AccessByUUIDResponse(user.getName(), "Доступ разрешен!");
     }
 
     @Transactional(readOnly = true)
@@ -87,5 +86,5 @@ public class QrCodeService {
         }
         qrCodeRepository.deleteById(id);
     }
-    
+
 }

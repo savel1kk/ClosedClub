@@ -1,10 +1,11 @@
 package com.example.ClosedСlub.service;
 
-import com.example.ClosedСlub.dto.*;
+import com.example.ClosedСlub.dto.AccessByUUIDResponse;
+import com.example.ClosedСlub.dto.QrCodeRequest;
+import com.example.ClosedСlub.dto.QrCodeResponse;
 import com.example.ClosedСlub.entity.QrCode;
 import com.example.ClosedСlub.entity.User;
 import com.example.ClosedСlub.exception.QrCodeNotFoundException;
-import com.example.ClosedСlub.exception.UserNotFoundException;
 import com.example.ClosedСlub.repository.QrCodeRepository;
 import com.example.ClosedСlub.repository.UserRepository;
 import org.junit.jupiter.api.Test;
@@ -18,10 +19,7 @@ import java.util.UUID;
 
 import static org.junit.jupiter.api.Assertions.*;
 import static org.mockito.ArgumentMatchers.any;
-import static org.mockito.Mockito.never;
-import static org.mockito.Mockito.times;
-import static org.mockito.Mockito.verify;
-import static org.mockito.Mockito.when;
+import static org.mockito.Mockito.*;
 
 @ExtendWith(MockitoExtension.class)
 public class QrCodeServiceTest {
@@ -68,28 +66,28 @@ public class QrCodeServiceTest {
 
     @Test
     void accessByQr_shouldReturnUserAndChangeUuid() {
-        UUID oldUuid = UUID.randomUUID();
+        UUID qrCode = UUID.randomUUID();
         User user = new User("Иванов Иван Иванович");
         user.setId(1L);
 
-        QrCode qrCode = new QrCode();
-        qrCode.setUuid(oldUuid);
-        qrCode.setUser(user);
+        QrCode qrCode1 = new QrCode();
+        qrCode1.setUuid(qrCode);
+        qrCode1.setUser(user);
 
-        when(qrCodeRepository.findByUuid(oldUuid)).thenReturn(Optional.of(qrCode));
+        when(qrCodeRepository.findByUuid(qrCode)).thenReturn(Optional.of(qrCode1));
 
-        AccessByUUIDResponse response = qrCodeService.accessByUUID(oldUuid);
+        AccessByUUIDResponse response = qrCodeService.accessByQrCode(qrCode);
 
         assertEquals("Иванов Иван Иванович", response.getUserName());
-        assertNotEquals(oldUuid, qrCode.getUuid());
-        verify(qrCodeRepository, times(1)).save(qrCode);
+        assertNotEquals(qrCode, qrCode1.getUuid());
+        verify(qrCodeRepository, times(1)).save(qrCode1);
     }
 
     @Test
     void accessByQr_shouldThrowException_whenUuidNotFound() {
-        UUID randomUuid = UUID.randomUUID();
-        when(qrCodeRepository.findByUuid(randomUuid)).thenReturn(Optional.empty());
+        UUID qrCode = UUID.randomUUID();
+        when(qrCodeRepository.findByUuid(qrCode)).thenReturn(Optional.empty());
 
-        assertThrows(QrCodeNotFoundException.class, () -> qrCodeService.accessByUUID(randomUuid));
+        assertThrows(QrCodeNotFoundException.class, () -> qrCodeService.accessByQrCode(qrCode));
     }
 }

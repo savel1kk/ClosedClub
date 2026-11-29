@@ -16,18 +16,10 @@ public class QrCode {
     private UUID uuid;
 
     @ManyToOne
-    @JoinColumn(name = "user_id")
+    @JoinColumn(name = "user_id", referencedColumnName = "id")
     private User user;
 
     private boolean active = true;
-
-    public void setActive(boolean active) {
-        this.active = active;
-    }
-
-    public boolean isActive() {
-        return active;
-    }
 
     public QrCode() {
     }
@@ -37,24 +29,32 @@ public class QrCode {
         this.uuid = uuid;
     }
 
+    public boolean isActive() {
+        return active;
+    }
+
+    public void setActive(boolean active) {
+        this.active = active;
+    }
+
     public Long getId() {
         return id;
-    }
-
-    public UUID getUuid() {
-        return uuid;
-    }
-
-    public User getUser() {
-        return user;
     }
 
     public void setId(Long id) {
         this.id = id;
     }
 
+    public UUID getUuid() {
+        return uuid;
+    }
+
     public void setUuid(UUID uuid) {
         this.uuid = uuid;
+    }
+
+    public User getUser() {
+        return user;
     }
 
     public void setUser(User user) {
