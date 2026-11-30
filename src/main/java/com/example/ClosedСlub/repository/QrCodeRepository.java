@@ -15,4 +15,6 @@ public interface QrCodeRepository extends JpaRepository<QrCode, Long> {
     Optional<QrCode> findByUserIdAndActiveTrue(Long userId);
 
     List<QrCode> id(Long id);
+
+    Optional<QrCode> findByUuidAndActiveTrue(UUID uuid);
 }

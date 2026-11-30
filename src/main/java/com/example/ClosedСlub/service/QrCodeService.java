@@ -52,7 +52,7 @@ public class QrCodeService {
 
     @Transactional
     public AccessByUUIDResponse accessByQrCode(UUID qrCode) {
-        QrCode qrCode1 = qrCodeRepository.findByUuid(qrCode)
+        QrCode qrCode1 = qrCodeRepository.findByUuidAndActiveTrue(qrCode)
                 .orElseThrow(() -> new QrCodeNotFoundException("Неверный или устаревший QR-код"));
 
         User user = qrCode1.getUser();

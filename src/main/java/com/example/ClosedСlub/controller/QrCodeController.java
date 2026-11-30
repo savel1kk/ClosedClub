@@ -25,7 +25,7 @@ public class QrCodeController {
         return qrCodeService.createQrCode(request);
     }
 
-    @PostMapping("/access/{uuid}")
+    @PostMapping("/access/{qrCode}")
     public AccessByUUIDResponse accessByUUID(@PathVariable UUID qrCode) {
         return qrCodeService.accessByQrCode(qrCode);
     }
